@@ -1,0 +1,76 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>WORK-IT</title>
+    <link rel="stylesheet" href="{% static 'estilos.css' %}">
+</head>
+<body>
+
+    <h1>WORK-IT</h1>
+
+    <div class="formulario-agregar">
+        <form method="POST">
+            {% csrf_token %}
+            
+            <input type="text" name="titulo" placeholder="✨ ¿Qué tienes que hacer?" required>
+            
+            <input type="text" name="descripcion" placeholder="Detalles o notas (opcional)" style="width: 100%; margin-bottom: 15px;">
+
+            <div class="fila-inputs">
+                <input type="date" name="fecha_dia" required style="flex-grow: 2; color: #555;">
+                
+                <input type="time" name="fecha_hora" style="flex-grow: 1; color: #555;">
+                
+                <input type="number" name="prioridad" placeholder="Prio" value="1" min="1" max="5" style="width: 70px; text-align: center;">
+            </div>
+
+            <button type="submit">Agregar Tarea</button>
+        </form>
+    </div>
+    
+    <hr>
+
+    {% for tarea in tareas %}
+        <div id="contenedor-tarea">
+            <div class="tarea recuadro {% if tarea.completada %}completada{% else %}pendiente{% endif %}">
+                
+                <h2>{{ tarea.titulo }}</h2>
+                <hr>
+                
+                <p><strong>Prioridad:</strong> {{ tarea.prioridad }}</p>
+                
+                {% if tarea.descripcion %}
+                    <p><strong>Descripción:</strong> {{ tarea.descripcion }}</p>
+                {% else %}
+                    <p><strong>Descripción:</strong> <em>Sin descripción</em></p>
+                {% endif %}
+
+                <p><strong>Fecha límite:</strong> {{ tarea.fecha|date:"d/m/Y H:i" }}</p>
+                
+                <p><strong>Estado:</strong> 
+                    {% if tarea.completada %}
+                        Completada
+                    {% else %}
+                        Pendiente
+                    {% endif %}
+                </p>
+
+                <div class="acciones">
+                    {% if not tarea.completada %}
+                        <a href="{% url 'completar_tarea' tarea.id %}">Marcar como lista</a>
+                    {% endif %}
+                    
+                    <a href="{% url 'eliminar_tarea' tarea.id %}" style="color: red; margin-left: 10px;">Eliminar</a>
+                </div>
+
+            </div>
+        </div>
+    {% empty %}
+        <p style="text-align: center; color: gray; margin-top: 20px;">No hay tareas pendientes. ¡Agrega una arriba!</p>
+    {% endfor %}
+
+</body>
+</html>

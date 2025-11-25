@@ -1,0 +1,157 @@
+hr{
+    height: 5px;
+}
+
+.recuadro{
+  padding: 4px;
+  border: 1.7px solid rgb(105, 62, 22);
+  text-align: left;
+  box-sizing: border-box;
+  background-color: rgb(252, 240, 218);
+  color: black;
+  width: 100%;
+  
+  
+}
+
+
+#contenedor-tareas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(800px, 1fr)); 
+  justify-content:center;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 800px;
+  margin-bottom: 25px;
+  gap: 20px;
+}
+
+.tarea.pendiente hr {
+  border-top: 5px solid #cf5353; 
+}
+
+.tarea.completada hr{
+  border-top: 5px solid rgb(118, 184, 118);
+  
+
+}
+
+.tarea.completada h2{
+  text-decoration: line-through;
+  text-decoration-thickness: 4px;
+}
+
+.tarea hr {
+  border: none; 
+  height: 2px;  
+  margin-top: 10px; 
+  margin-bottom: 15px;
+}
+.tarea {
+  
+  max-width: 600px;
+  margin: auto;
+}
+
+.tarea h2 {
+  margin-top: 0;
+
+}
+h1 {
+  max-height: 40px;
+  height: auto;
+  text-align: center;
+  font-size: 60px;
+}
+h2{
+  text-align: center;
+}
+
+body {
+  background-image: url("cuaderno2.jpeg");
+
+  font-family: 'Helvetica', 'Arial', sans-serif;
+  color: #444444;
+  background-color: #FAFAFA;
+
+}
+
+/* Agrega esto al final de tu estilos.css */
+.acciones {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #ccc;
+    text-align: right;
+}
+
+.acciones a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #007bff; /* Azul para completar */
+}
+
+.acciones a:hover {
+    text-decoration: underline;
+}
+
+/* --- ESTILOS DEL FORMULARIO COMPACTO --- */
+
+.formulario-agregar {
+    max-width: 500px; /* 1. Limita el ancho para que no se estire */
+    margin: 20px auto; /* 2. Lo centra automáticamente */
+    background-color: rgba(255, 255, 255, 0.95); /* 3. Fondo blanco casi opaco */
+    padding: 25px;
+    border-radius: 12px; /* 4. Bordes redondeados */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* 5. Sombrita para dar profundidad */
+    border: 1px solid #e0e0e0;
+}
+
+.formulario-agregar input, 
+.formulario-agregar textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px; /* Bordes suaves en los inputs */
+    box-sizing: border-box; /* Para que el padding no rompa el ancho */
+    font-family: inherit;
+}
+
+.formulario-agregar input:focus {
+    border-color: #007bff; /* Color azul al escribir */
+    outline: none;
+}
+
+.formulario-agregar button {
+    width: 100%;
+    padding: 12px;
+    background-color: #28a745; /* Verde bonito */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.formulario-agregar button:hover {
+    background-color: #218838; /* Verde más oscuro al pasar el mouse */
+}
+
+
+
+.fila-inputs {
+    display: flex;
+    gap: 10px; /* Espacio entre los inputs */
+    margin-bottom: 15px;
+}
+
+/* Opcional: Hacer que los inputs de fecha y hora tengan el mismo alto */
+input[type="date"], input[type="time"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+}
