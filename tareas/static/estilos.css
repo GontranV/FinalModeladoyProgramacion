@@ -10,10 +10,7 @@ hr{
   background-color: rgb(252, 240, 218);
   color: black;
   width: 100%;
-  
-  
 }
-
 
 #contenedor-tareas {
   display: grid;
@@ -33,8 +30,6 @@ hr{
 
 .tarea.completada hr{
   border-top: 5px solid rgb(118, 184, 118);
-  
-
 }
 
 .tarea.completada h2{
@@ -48,36 +43,35 @@ hr{
   margin-top: 10px; 
   margin-bottom: 15px;
 }
+
 .tarea {
-  
   max-width: 600px;
   margin: auto;
 }
 
 .tarea h2 {
   margin-top: 0;
-
 }
+
 h1 {
   max-height: 40px;
   height: auto;
   text-align: center;
   font-size: 60px;
 }
+
 h2{
   text-align: center;
 }
 
 body {
   background-image: url("cuaderno2.jpeg");
-
   font-family: 'Helvetica', 'Arial', sans-serif;
   color: #444444;
   background-color: #FAFAFA;
-
 }
 
-/* Agrega esto al final de tu estilos.css */
+/* --- ACCIONES (BOTONES DE TAREA) --- */
 .acciones {
     margin-top: 15px;
     padding-top: 10px;
@@ -95,15 +89,14 @@ body {
     text-decoration: underline;
 }
 
-/* --- ESTILOS DEL FORMULARIO COMPACTO --- */
-
+/* --- ESTILOS DEL FORMULARIO COMPACTO (ARRIBA) --- */
 .formulario-agregar {
-    max-width: 500px; /* 1. Limita el ancho para que no se estire */
-    margin: 20px auto; /* 2. Lo centra automáticamente */
-    background-color: rgba(255, 255, 255, 0.95); /* 3. Fondo blanco casi opaco */
+    max-width: 500px; 
+    margin: 20px auto; 
+    background-color: rgba(255, 255, 255, 0.95); 
     padding: 25px;
-    border-radius: 12px; /* 4. Bordes redondeados */
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* 5. Sombrita para dar profundidad */
+    border-radius: 12px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
     border: 1px solid #e0e0e0;
 }
 
@@ -113,20 +106,20 @@ body {
     padding: 10px;
     margin-bottom: 15px;
     border: 1px solid #ccc;
-    border-radius: 6px; /* Bordes suaves en los inputs */
-    box-sizing: border-box; /* Para que el padding no rompa el ancho */
+    border-radius: 6px; 
+    box-sizing: border-box; 
     font-family: inherit;
 }
 
 .formulario-agregar input:focus {
-    border-color: #007bff; /* Color azul al escribir */
+    border-color: #007bff; 
     outline: none;
 }
 
 .formulario-agregar button {
     width: 100%;
     padding: 12px;
-    background-color: #28a745; /* Verde bonito */
+    background-color: #28a745; 
     color: white;
     border: none;
     border-radius: 6px;
@@ -137,21 +130,74 @@ body {
 }
 
 .formulario-agregar button:hover {
-    background-color: #218838; /* Verde más oscuro al pasar el mouse */
+    background-color: #218838; 
 }
-
-
 
 .fila-inputs {
     display: flex;
-    gap: 10px; /* Espacio entre los inputs */
+    gap: 10px; 
     margin-bottom: 15px;
 }
 
-/* Opcional: Hacer que los inputs de fecha y hora tengan el mismo alto */
+/* Estilo para inputs de fecha/hora */
 input[type="date"], input[type="time"] {
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-family: inherit;
 }
+
+/* --- ESTILOS DEL BUSCADOR (ESTO ES LO NUEVO QUE FALTABA) --- */
+.buscador {
+    max-width: 500px;       /* Mismo ancho que el formulario de arriba */
+    margin: 0 auto 20px auto; /* Centrado */
+    background-color: rgba(255, 255, 255, 0.95); /* Fondo blanco tarjeta */
+    padding: 15px;          
+    border-radius: 12px;    
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    border: 1px solid #e0e0e0;
+    text-align: center;
+}
+
+.buscador form {
+    display: flex;          /* Para alinear input y botón */
+    gap: 10px;              
+    justify-content: center;
+    align-items: center;
+}
+
+.buscador input[type="text"] {
+    flex-grow: 1;           
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 0; /* Quitamos el margen inferior aquí */
+}
+
+.buscador button {
+    padding: 10px 20px;
+    background-color: #007bff; /* Azul */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.buscador button:hover {
+    background-color: #0056b3;
+}
+
+.btn-limpiar {
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+    padding: 5px;
+}
+
+.btn-limpiar:hover {
+    color: #d9534f; /* Rojo al pasar el mouse */
+    text-decoration: underline;
+}
+
