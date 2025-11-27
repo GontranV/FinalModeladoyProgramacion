@@ -1,8 +1,8 @@
-hr{
-    height: 5px;
+hr {
+  height: 5px;
 }
 
-.recuadro{
+.recuadro {
   padding: 4px;
   border: 1.7px solid rgb(105, 62, 22);
   text-align: left;
@@ -14,8 +14,8 @@ hr{
 
 #contenedor-tareas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(800px, 1fr)); 
-  justify-content:center;
+  grid-template-columns: repeat(auto-fill, minmax(800px, 1fr));
+  justify-content: center;
   width: 100%;
   margin-left: auto;
   margin-right: auto;
@@ -25,22 +25,22 @@ hr{
 }
 
 .tarea.pendiente hr {
-  border-top: 5px solid #cf5353; 
+  border-top: 5px solid #cf5353;
 }
 
-.tarea.completada hr{
+.tarea.completada hr {
   border-top: 5px solid rgb(118, 184, 118);
 }
 
-.tarea.completada h2{
+.tarea.completada h2 {
   text-decoration: line-through;
   text-decoration-thickness: 4px;
 }
 
 .tarea hr {
-  border: none; 
-  height: 2px;  
-  margin-top: 10px; 
+  border: none;
+  height: 2px;
+  margin-top: 10px;
   margin-bottom: 15px;
 }
 
@@ -60,7 +60,7 @@ h1 {
   font-size: 60px;
 }
 
-h2{
+h2 {
   text-align: center;
 }
 
@@ -71,133 +71,129 @@ body {
   background-color: #FAFAFA;
 }
 
-/* --- ACCIONES (BOTONES DE TAREA) --- */
 .acciones {
-    margin-top: 15px;
-    padding-top: 10px;
-    border-top: 1px solid #ccc;
-    text-align: right;
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #ccc;
+  text-align: right;
 }
 
 .acciones a {
-    text-decoration: none;
-    font-weight: bold;
-    color: #007bff; /* Azul para completar */
+  text-decoration: none;
+  font-weight: bold;
+  color: #007bff;
 }
 
 .acciones a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
-/* --- ESTILOS DEL FORMULARIO COMPACTO (ARRIBA) --- */
 .formulario-agregar {
-    max-width: 500px; 
-    margin: 20px auto; 
-    background-color: rgba(255, 255, 255, 0.95); 
-    padding: 25px;
-    border-radius: 12px; 
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
-    border: 1px solid #e0e0e0;
+  max-width: 500px;
+  margin: 20px auto;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
 }
 
-.formulario-agregar input, 
+.formulario-agregar input,
 .formulario-agregar textarea {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 6px; 
-    box-sizing: border-box; 
-    font-family: inherit;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-family: inherit;
 }
 
 .formulario-agregar input:focus {
-    border-color: #007bff; 
-    outline: none;
+  border-color: #007bff;
+  outline: none;
 }
 
 .formulario-agregar button {
-    width: 100%;
-    padding: 12px;
-    background-color: #28a745; 
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.3s;
+  width: 100%;
+  padding: 12px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
 }
 
 .formulario-agregar button:hover {
-    background-color: #218838; 
+  background-color: #218838;
 }
 
 .fila-inputs {
-    display: flex;
-    gap: 10px; 
-    margin-bottom: 15px;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
 }
 
-/* Estilo para inputs de fecha/hora */
-input[type="date"], input[type="time"] {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-family: inherit;
+input[type="date"],
+input[type="time"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
 }
 
-/* --- ESTILOS DEL BUSCADOR (ESTO ES LO NUEVO QUE FALTABA) --- */
 .buscador {
-    max-width: 500px;       /* Mismo ancho que el formulario de arriba */
-    margin: 0 auto 20px auto; /* Centrado */
-    background-color: rgba(255, 255, 255, 0.95); /* Fondo blanco tarjeta */
-    padding: 15px;          
-    border-radius: 12px;    
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
-    border: 1px solid #e0e0e0;
-    text-align: center;
+  max-width: 500px;
+  margin: 0 auto 20px auto;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  text-align: center;
 }
 
 .buscador form {
-    display: flex;          /* Para alinear input y botón */
-    gap: 10px;              
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
 }
 
 .buscador input[type="text"] {
-    flex-grow: 1;           
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 14px;
-    margin-bottom: 0; /* Quitamos el margen inferior aquí */
+  flex-grow: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 0;
 }
 
 .buscador button {
-    padding: 10px 20px;
-    background-color: #007bff; /* Azul */
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
 .buscador button:hover {
-    background-color: #0056b3;
+  background-color: #0056b3;
 }
 
 .btn-limpiar {
-    text-decoration: none;
-    color: #666;
-    font-size: 14px;
-    padding: 5px;
+  text-decoration: none;
+  color: #666;
+  font-size: 14px;
+  padding: 5px;
 }
 
 .btn-limpiar:hover {
-    color: #d9534f; /* Rojo al pasar el mouse */
-    text-decoration: underline;
+  color: #d9534f;
+  text-decoration: underline;
 }
-

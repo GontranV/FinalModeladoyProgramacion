@@ -18,10 +18,9 @@ Including another URLconf
 Configuración de URLs para agenda_django.
 """
 from django.contrib import admin
-from django.urls import path, include  # <--- IMPORTANTE: include
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # Redirige todo el tráfico base ('') al archivo urls de la app 'tareas'
     path('', include('tareas.urls')), 
 ]
