@@ -2,7 +2,7 @@
  Entrega de Proyecto 2
 
 Integrantes: 
-Treviño Puebla Héctor Jerome
+Treviño Puebla Héctor Jerome \n
 Gontran Eliut Villalobos Juárez
 
 Ejecutar desde la carpeta Agenda_de_tareas

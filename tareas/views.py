@@ -20,23 +20,23 @@ def index(request):
         HttpResponse: Renderiza la plantilla 'tareas/index.html' con la lista
         de tareas o redirecciona a 'index' tras una creación exitosa.
     """
-    # --- 1. Procesamiento de formulario (Crear Tarea) ---
+    # Crea una nueva tarea en un post-it 
     if request.method == 'POST':
         titulo = request.POST.get('titulo')
         descripcion = request.POST.get('descripcion')
         prioridad = request.POST.get('prioridad')
 
-        # Captura de fecha y hora por separado desde el formulario
+        # Se separan los campos de fecha y hora 
         fecha_dia_str = request.POST.get('fecha_dia')
         fecha_hora_str = request.POST.get('fecha_hora')
 
         if titulo:
-            # Por defecto, usamos la hora actual si falla el parseo
+            # si no se pone hora, se pone la hora del dispostivo
             fecha_final = timezone.now()
 
             if fecha_dia_str:
+                # El usuario ha especificado una fecha y hora
                 if fecha_hora_str:
-                    # Caso: Usuario especifica fecha y hora exacta
                     fecha_str_completa = f"{fecha_dia_str} {fecha_hora_str}"
                     try:
                         fecha_final = datetime.strptime(
@@ -45,7 +45,7 @@ def index(request):
                     except ValueError:
                         pass
                 else:
-                    # Caso: Usuario solo especifica fecha (asignamos final del día)
+                    # Solo se asigna una fecha, la hora se pone a las 23:59
                     fecha_str_completa = f"{fecha_dia_str} 23:59"
                     try:
                         fecha_final = datetime.strptime(
@@ -62,16 +62,16 @@ def index(request):
             )
         return redirect('index')
 
-    # --- 2. Listado y Búsqueda (GET) ---
+    # Llamada al metodo GET para mostrar las tareas
     query = request.GET.get('buscar')
 
+   
     if query:
-        # Filtra tareas que contengan el texto en título o descripción
         tareas = Tarea.objects.filter(
             Q(titulo__icontains=query) | Q(descripcion__icontains=query)
         ).order_by('fecha')
     else:
-        # Muestra todas las tareas ordenadas por fecha si no hay búsqueda
+        # Muestra todas las tareas ordenadas por fecha si no hay una búsqueda
         tareas = Tarea.objects.all().order_by('fecha')
 
     return render(request, 'tareas/index.html', {'tareas': tareas})
